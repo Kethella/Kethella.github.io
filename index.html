@@ -3,6 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="description" content="Kethella Oliveira, software developer and HCI designer working across XR, enterprise software and AI.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kethella.github.io/">
+<meta property="og:title" content="Kethella Oliveira · Software developer and HCI designer">
+<meta property="og:description" content="I build technology that feels human, from XR to AI. Selected work with Mercedes-Benz, ETAS (Bosch Group) and Ulm University.">
+<meta property="og:image" content="https://kethella.github.io/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://kethella.github.io/og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141112'/%3E%3Ctext x='16' y='25' font-family='Impact,sans-serif' font-size='24' fill='%23f4ece4' text-anchor='middle'%3EK%3C/text%3E%3Ccircle cx='27' cy='24' r='3' fill='%23a3263f'/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kethella Oliveira · Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -67,9 +77,9 @@ nav ul a{text-decoration:none;color:var(--mute)}nav ul a:hover{color:var(--ink)}
 .work-head p{max-width:40ch;color:var(--mute);margin:0}
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .tile{--c:var(--t1);--tx:var(--ink);background:var(--c);color:var(--tx);text-decoration:none;display:flex;flex-direction:column;padding:clamp(24px,3vw,40px);min-height:560px;transition:transform .35s,background .4s}
-.tile:nth-child(2){--c:var(--t2)}
-.tile:nth-child(3){--c:var(--t3)}
-.tile:nth-child(4){--c:var(--t4);--tx:var(--t4ink)}
+.tile.c2{--c:var(--t2)}
+.tile.c3{--c:var(--t3)}
+.tile.c4{--c:var(--t4);--tx:var(--t4ink)}
 .tile-top{display:flex;justify-content:space-between;gap:12px;font-family:"JetBrains Mono",monospace;font-size:13px;opacity:.85}
 .stage{flex:1;display:grid;place-items:center;padding:28px 0}
 /* laptop mockup */
@@ -118,6 +128,39 @@ nav ul a{text-decoration:none;color:var(--mute)}nav ul a:hover{color:var(--ink)}
 .links a:last-child{border-bottom:1px solid #ffffff40}
 .links a:hover{padding-left:8px}
 footer{padding:24px max(5vw,16px);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--mute);font-size:14px}
+.more-btn{font:500 14px "Space Grotesk",sans-serif;color:inherit;background:none;border:1px solid currentColor;min-height:40px;padding:0 16px;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.more-btn span{display:inline-block;transition:transform .3s}
+.more-btn[aria-expanded=true] span{transform:rotate(45deg)}
+.tile.open{outline:2px solid var(--ink);outline-offset:-2px}
+.detail{grid-column:1/-1;background:var(--bg);border:1px solid var(--line);border-top:4px solid var(--dc,var(--t1));padding:clamp(24px,4vw,48px);animation:drop .35s ease}
+#d2{--dc:var(--t2)}#d3{--dc:var(--t3)}#d4{--dc:var(--t4)}
+@keyframes drop{from{opacity:0;transform:translateY(-8px)}}
+.d-head{display:flex;justify-content:space-between;gap:16px;align-items:start}
+.d-head h3{font-size:clamp(32px,4vw,52px)}
+.close{background:none;border:1px solid var(--line);color:var(--ink);width:44px;height:44px;font-size:24px;cursor:pointer;flex:none}
+.kf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:28px 0 36px}
+.kf div{background:var(--bg);padding:18px 20px}
+.kf strong{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:clamp(24px,2.6vw,34px);line-height:1.05}
+.kf span{font-size:14px;color:var(--mute)}
+.d-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,64px)}
+.d-cols h4{font-size:13px;font-family:"JetBrains Mono",monospace;font-weight:400;color:var(--mute);text-transform:uppercase;letter-spacing:.08em;margin:0 0 8px}
+.d-cols p,.d-cols ol{margin:0 0 26px;color:var(--ink);font-size:16px}
+.d-cols ol{padding-left:20px}.d-cols li{margin-bottom:6px}
+details.mini{display:block;padding:0}
+details.mini summary{display:flex;gap:16px;align-items:center;padding:12px;cursor:pointer;list-style:none}
+details.mini summary::-webkit-details-marker{display:none}
+details.mini summary>div{flex:1}
+details.mini summary i{font-style:normal;font-size:22px;color:var(--acc);transition:transform .3s;padding:0 8px}
+details.mini[open] summary i{transform:rotate(45deg)}
+details.mini p{margin:0 16px 14px;font-size:15px;color:var(--mute)}
+details.mini p b{color:var(--ink);font-weight:500}
+.mini-tools{font-family:"JetBrains Mono",monospace;font-size:12px!important;padding-bottom:6px}
+.play{align-items:start}
+@media(min-width:901px){
+  .tiles>:nth-child(1){order:1}.tiles>:nth-child(3){order:2}.tiles>:nth-child(2){order:3}.tiles>:nth-child(4){order:4}
+  .tiles>:nth-child(5){order:5}.tiles>:nth-child(7){order:6}.tiles>:nth-child(6){order:7}.tiles>:nth-child(8){order:8}
+}
+@media(max-width:700px){.kf,.d-cols{grid-template-columns:minmax(0,1fr)}}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 @media(max-width:900px){
   .hero .wrap,.about .wrap,.xp .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}
@@ -176,24 +219,39 @@ footer{padding:24px max(5vw,16px);display:flex;justify-content:space-between;fle
 <section class="band work" id="work"><div class="wrap">
   <div class="work-head">
     <h2 class="block">Selected<br><span class="acc">work</span></h2>
-    <p>Four projects across XR research, enterprise software and AI. Each one opens a full case study.</p>
+    <p>Four projects across XR research, enterprise software and AI. Open any of them for the details.</p>
   </div>
   <div class="tiles">
-    <article class="tile">
+<article class="tile">
       <div class="tile-top"><span>01</span><span>Mercedes-Benz · ARENA2036</span></div>
       <div class="stage"><div class="laptop"><div class="lid"><div class="screen"><img src="xr.jpg" alt="Foot-gesture interface inside a virtual autonomous car interior"></div></div><div class="base"></div></div></div>
       <h3>XR interaction in automotive design</h3>
       <p>Foot gestures to move, rotate and scale 3D car models in XR, tested with users and presented to Mercedes-Benz.</p>
-      <div class="tile-foot"><span>Unity · C# · XR</span></div>
+      <div class="tile-foot"><span>Unity · C# · XR</span><button class="more-btn" aria-expanded="false" aria-controls="d1">Details <span>+</span></button></div>
     </article>
-    <article class="tile">
+<div class="detail" id="d1" hidden>
+  <div class="d-head"><h3 class="block">XR interaction in automotive design</h3><button class="close" aria-label="Close details" data-close="d1">×</button></div>
+  <div class="kf"><div><strong>Mercedes-Benz</strong><span>with ARENA2036</span></div><div><strong>3</strong><span>participants in the pre-test</span></div><div><strong>Feet + hands</strong><span>interaction compared</span></div></div>
+  <div class="d-cols"><div><h4>Context</h4><p>A collaboration between Stuttgart Media University and ARENA2036 (Mercedes-Benz). We worked with a 3D model of an autonomous-driving interior in a virtual environment, where hand gestures were already provided. The goal: make the same interactions possible with the feet, for more flexibility, comfort and accessibility.</p>
+<h4>Process</h4><ol><li>Researched comfortable foot gestures</li><li>Implemented zoom, rotate and move in Unity</li><li>Ran a pre-test with three participants</li><li>Improved the code based on the results</li><li>Final user testing and presentation at Mercedes-Benz</li></ol></div><div><h4>Outcome</h4><p>Some gestures felt more comfortable with the feet, others with the hands. Our model and research results served as input for feature development by the Mercedes-Benz team.</p>
+<h4>Tools</h4><p>Unity · C# · XR headset</p></div></div>
+</div>
+<article class="tile c2">
       <div class="tile-top"><span>02</span><span>Bachelor thesis</span></div>
       <div class="stage"><div class="laptop"><div class="lid"><div class="screen"><img src="navhead.jpg" alt="Unity scene of the NavHead VR room"></div></div><div class="base"></div></div></div>
       <h3>NavHead VR</h3>
       <p>Navigating VR with the head alone: a 6DoF accessibility study for users with physical disabilities.</p>
-      <div class="tile-foot"><span>Unity · C# · Meta Quest 3</span></div>
+      <div class="tile-foot"><span>Unity · C# · Meta Quest 3</span><button class="more-btn" aria-expanded="false" aria-controls="d2">Details <span>+</span></button></div>
     </article>
-    <article class="tile">
+<div class="detail" id="d2" hidden>
+  <div class="d-head"><h3 class="block">NavHead VR</h3><button class="close" aria-label="Close details" data-close="d2">×</button></div>
+  <div class="kf"><div><strong>6DoF</strong><span>head-only navigation</span></div><div><strong>No hands</strong><span>no controllers needed</span></div><div><strong>Meta Quest 3</strong><span>target headset</span></div></div>
+  <div class="d-cols"><div><h4>Context</h4><p>My bachelor thesis at Stuttgart Media University, tutored by Mercedes-Benz at ARENA2036. It studies how navigating with head movements alone affects efficiency, accuracy and accessibility for users with physical disabilities in virtual environments.</p>
+<h4>How it works</h4><p>Wearing a Meta Quest 3, the user moves a cube using only their head. The cube works as a menu for virtual tasks, like turning on the light or turning off the ambient sound, without controllers, hands or any movement below the shoulders.</p></div><div><h4>Why it matters</h4><p>The study tests all six degrees of freedom of the head, considering both human anatomical limits and the tracking limits of VR headsets. It points to accessible interaction for people with disabilities, and for anyone whose hands are busy, at work or at leisure.</p>
+<h4>My role</h4><p>Concept, Unity development and user study.</p>
+<h4>Tools</h4><p>Unity · C# · Blender · Meta Quest 3</p></div></div>
+</div>
+<article class="tile c3">
       <div class="tile-top"><span>03</span><span>ETAS · Bosch Group</span></div>
       <div class="stage"><div class="laptop"><div class="lid"><div class="screen"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <rect width="320" height="200" fill="#f4f2f0"/>
@@ -208,9 +266,16 @@ footer{padding:24px max(5vw,16px);display:flex;justify-content:space-between;fle
       </svg></div></div><div class="base"></div></div></div>
       <h3>Enterprise software and web</h3>
       <p>Feature development for the ETAS Analytics Toolbox and a multi-month corporate website relaunch with international teams.</p>
-      <div class="tile-foot"><span>Java · Spring Boot · FirstSpirit</span></div>
+      <div class="tile-foot"><span>Java · Spring Boot · FirstSpirit</span><button class="more-btn" aria-expanded="false" aria-controls="d3">Details <span>+</span></button></div>
     </article>
-    <article class="tile">
+<div class="detail" id="d3" hidden>
+  <div class="d-head"><h3 class="block">Enterprise software and web</h3><button class="close" aria-label="Close details" data-close="d3">×</button></div>
+  <div class="kf"><div><strong>4.5 years</strong><span>at ETAS, 2022–2026</span></div><div><strong>5 regions</strong><span>China, Japan, Korea, France, English-speaking</span></div><div><strong>A</strong><span>“exceptional” performance in my reference</span></div></div>
+  <div class="d-cols"><div><h4>ETAS Analytics Toolbox</h4><p>As a software development intern, I worked full stack on the ETAS Analytics Toolbox in Java and Spring Boot, building new features to improve usability.</p>
+<h4>Corporate website relaunch</h4><p>A multi-month relaunch of etas.com: I migrated text, image and video content into new templates and created page templates in the new content management system.</p></div><div><h4>Day-to-day web</h4><p>Product and service pages, the download center for software and technical documents, and the news and press section, with SEO and UX-optimized content. I coordinated translations with colleagues in five regions and worked with the design team, specialist departments and translation agencies.</p>
+<h4>Tools</h4><p>Java · Spring Boot · FirstSpirit · OpenText · Photoshop · Jira</p></div></div>
+</div>
+<article class="tile c4">
       <div class="tile-top"><span>04</span><span>M.Sc. project · Ulm University</span></div>
       <div class="stage"><div class="laptop"><div class="lid"><div class="screen"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <rect width="320" height="200" fill="#f4f2f0"/>
@@ -223,15 +288,31 @@ footer{padding:24px max(5vw,16px);display:flex;justify-content:space-between;fle
       </svg></div></div><div class="base"></div></div></div>
       <h3>Reading charts with AI</h3>
       <p>Fine-tuning vision-language models to look at a chart and return the data behind it.</p>
-      <div class="tile-foot"><span>Python · Vision-language models</span></div>
+      <div class="tile-foot"><span>Python · Vision-language models</span><button class="more-btn" aria-expanded="false" aria-controls="d4">Details <span>+</span></button></div>
     </article>
-  </div>
+<div class="detail" id="d4" hidden>
+  <div class="d-head"><h3 class="block">Reading charts with AI</h3><button class="close" aria-label="Close details" data-close="d4">×</button></div>
+  <div class="kf"><div><strong>In progress</strong><span>final presentation Feb 2027</span></div><div><strong>Charts → data</strong><span>the task</span></div><div><strong>Several VLMs</strong><span>fine-tuned and compared</span></div></div>
+  <div class="d-cols"><div><h4>Context</h4><p>“Deep Data Extraction using VLMs” is my Visual Deep Learning project at Ulm University, supervised by a tutor. The goal is to teach vision-language models to look at a chart image and return the data behind it.</p>
+<h4>Process</h4><ol><li>Build a corpus of chart images</li><li>Prepare the dataset for each fine-tuning strategy, the main challenge</li><li>Fine-tune different VLMs on the university's computing cluster</li><li>Compare the results</li></ol></div><div><h4>Why it matters</h4><p>Charts hold data that is easy for people to read and hard for machines. Reliable extraction makes reports, papers and dashboards searchable and reusable.</p>
+<h4>Tools</h4><p>Python · PyTorch · NumPy · Pandas</p></div></div>
+</div>
+</div>
 
   <p class="mono" style="margin:56px 0 0">More work</p>
   <div class="play">
-    <div class="mini"><img src="escape.jpg" alt="Unity editor view of the Escape the Doctor VR game"><div><b>Escape the Doctor</b><span>VR escape room game, Unity</span></div></div>
-    <div class="mini"><img src="autoride.jpg" alt="Auto Ride app wireframes"><div><b>Auto Ride</b><span>Autonomous car rental app, UX/UI in Figma</span></div></div>
-    <div class="mini"><img src="anim.jpg" alt="Robot and cat in an autumn forest, 3D animation"><div><b>An Unexpected Find</b><span>15-second 3D animation in Blender</span></div></div>
+    <details class="mini"><summary><img src="escape.jpg" alt="Unity editor view of the Escape the Doctor VR game"><div><b>Escape the Doctor</b><span>VR escape room game, Unity</span></div><i aria-hidden="true">+</i></summary>
+      <p>A low-poly VR game for Meta Quest 3: solve riddles to escape a hospital morgue. Players follow clues in a notebook, race a timer and stay hidden when the doctor walks the hallway, since loud sounds can make him appear.</p>
+      <p><b>My role:</b> project management and Unity development, in a team split into sound, 3D models and development. We planned in Miro and worked in GitLab.</p>
+      <p class="mini-tools">Unity · Rider · Blender · GitLab</p></details>
+    <details class="mini"><summary><img src="autoride.jpg" alt="Auto Ride app wireframes"><div><b>Auto Ride</b><span>Autonomous car rental app, UX/UI in Figma</span></div><i aria-hidden="true">+</i></summary>
+      <p>An app for renting autonomous cars. Users enter the car's code and a destination, the app checks the autonomous route and verifies their face, then shows the route, arrival time and price. Before leaving, the car checks the seat belt and the system connection. Riders can request manual control after a driver's license check.</p>
+      <p><b>My role:</b> interface design and front-end prototype, from paper wireframes to Figma.</p>
+      <p class="mini-tools">Figma · Wireframing · Prototyping</p></details>
+    <details class="mini"><summary><img src="anim.jpg" alt="Robot and cat in an autumn forest, 3D animation"><div><b>An Unexpected Find</b><span>15-second 3D animation in Blender</span></div><i aria-hidden="true">+</i></summary>
+      <p>A robot meets a cat in an autumn forest. Four of us made it in one semester while learning Blender from scratch, aiming for a 3D animation with a 2D feel. The hardest part was Grease Pencil contour lines that move with the camera.</p>
+      <p><b>My role:</b> modeling the trees, trunks, bushes and grass, the color palette and the camera animation.</p>
+      <p class="mini-tools">Blender · Grease Pencil</p></details>
   </div>
 </div></section>
 
@@ -274,6 +355,24 @@ footer{padding:24px max(5vw,16px);display:flex;justify-content:space-between;fle
 <footer><span>© 2026 Kethella Oliveira</span><span>Designed and built by me</span></footer>
 
 
+<script>
+{
+  const btns=[...document.querySelectorAll('.more-btn')];
+  const setOpen=(b,open)=>{
+    const p=document.getElementById(b.getAttribute('aria-controls'));
+    b.setAttribute('aria-expanded',open);b.lastElementChild.textContent='+';
+    b.closest('.tile').classList.toggle('open',open);p.hidden=!open;
+  };
+  btns.forEach(b=>b.addEventListener('click',()=>{
+    const open=b.getAttribute('aria-expanded')!=='true';
+    btns.forEach(x=>setOpen(x,false));
+    if(open){setOpen(b,true);document.getElementById(b.getAttribute('aria-controls')).scrollIntoView({behavior:'smooth',block:'nearest'});}
+  }));
+  document.querySelectorAll('[data-close]').forEach(c=>c.addEventListener('click',()=>{
+    const b=document.querySelector('[aria-controls="'+c.dataset.close+'"]');setOpen(b,false);b.focus();
+  }));
+}
+</script>
 <script>
 {
   const m=document.getElementById('mail');
