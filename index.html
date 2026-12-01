@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kethella Oliveira · Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, minimal, a developer with a designer's eye
+   IDEA: a spec sheet set in poster type
+   PICTURE: portrait beside giant block-letter name; projects as colour tiles holding laptop screens
+   COLOUR and TYPE: dark ground, cream ink, tomato + rose red tones; Anton + Space Grotesk + a little mono
+   LAYOUT: full-width bands, 2x2 project tiles, experience rows, contact footer */
+:root{color-scheme:dark;
+  --bg:#141112;--bg2:#1c1718;--bg3:#241d1e;--ink:#f4ece4;--mute:#a89c97;--line:#ffffff1a;--acc:#d6463a;--on:#f4ece4;
+  --t1:#d6463a;--t2:#a3263f;--t3:#5c1a24;--t4:#ead2c6;--t4ink:#4a1520}
+:root[data-pal=ember]{--bg:#141414;--bg2:#1c1b1a;--bg3:#232120;--ink:#f5efe6;--mute:#a8a29a;--acc:#e8642c;--on:#141414;
+  --t1:#e8642c;--t2:#b8461a;--t3:#5a2a16;--t4:#ecdcc8;--t4ink:#4a2412}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Space Grotesk",system-ui,sans-serif;overflow-x:clip;transition:background .4s}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(56px,8vw,112px) max(5vw,16px)}
+.block{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:.92;letter-spacing:.005em;margin:0}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:13px;color:var(--mute)}
+.acc{color:var(--acc)}
+h2.block{font-size:clamp(44px,7vw,96px)}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(5vw,16px);flex-wrap:wrap}
+.logo{font-family:Anton,sans-serif;font-size:22px;letter-spacing:.04em;text-decoration:none}
+.logo span{color:var(--acc)}
+nav ul{display:flex;gap:clamp(14px,2.4vw,32px);list-style:none;margin:0;padding:0;font-size:15px}
+nav ul a{text-decoration:none;color:var(--mute)}nav ul a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 22px;border:1px solid var(--ink);text-decoration:none;font-weight:500;font-size:15px;transition:.2s}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.btn.fill{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn.fill:hover{background:var(--t2);border-color:var(--t2);color:var(--ink)}
+/* hero */
+.hero{padding-top:clamp(32px,5vw,64px);padding-bottom:0;border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end}
+.hero h1{font-size:clamp(76px,13.5vw,196px)}
+.hero h1 .o{display:block;-webkit-text-stroke:2px var(--ink);color:transparent}
+.tag{display:flex;flex-wrap:wrap;gap:10px 22px;margin:28px 0 22px}
+.tag span{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--mute)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--acc)}
+.lead{font-size:clamp(20px,2vw,25px);line-height:1.35;max-width:30ch;margin:0 0 30px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:clamp(40px,6vw,80px)}
+.photo{position:relative;align-self:stretch;display:flex;align-items:flex-end}
+.photo::before{content:"";position:absolute;inset:12% 0 0 10%;background:var(--t2);transition:background .4s}
+.photo img{position:relative;width:88%;aspect-ratio:4/5;object-fit:cover}
+.photo .mono{position:absolute;right:0;bottom:14px;writing-mode:vertical-rl;color:var(--ink);opacity:.85}
+/* about */
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(32px,5vw,80px)}
+.about p{margin:0 0 18px;color:var(--mute);max-width:62ch}
+.about p.big{font-size:clamp(21px,2.2vw,27px);line-height:1.4;color:var(--ink)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:34px}
+.facts div{background:var(--bg);padding:20px}
+.facts strong{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:40px;line-height:1;color:var(--acc)}
+.facts span{font-size:14px;color:var(--mute)}
+/* work */
+.work{background:var(--bg2);border-block:1px solid var(--line)}
+.work-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:56px}
+.work-head p{max-width:40ch;color:var(--mute);margin:0}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.tile{--c:var(--t1);--tx:var(--ink);background:var(--c);color:var(--tx);text-decoration:none;display:flex;flex-direction:column;padding:clamp(24px,3vw,40px);min-height:560px;transition:transform .35s,background .4s}
+.tile:nth-child(2){--c:var(--t2)}
+.tile:nth-child(3){--c:var(--t3)}
+.tile:nth-child(4){--c:var(--t4);--tx:var(--t4ink)}
+.tile:hover{transform:translateY(-6px)}
+.tile-top{display:flex;justify-content:space-between;gap:12px;font-family:"JetBrains Mono",monospace;font-size:13px;opacity:.85}
+.stage{flex:1;display:grid;place-items:center;padding:28px 0}
+/* laptop mockup */
+.laptop{width:min(100%,440px);transition:transform .5s}
+.tile:hover .laptop{transform:scale(1.03)}
+.lid{background:#1a1a1a;border-radius:14px 14px 0 0;padding:10px 10px 14px;border:1px solid #ffffff22;box-shadow:0 30px 50px -20px #0008}
+.screen{aspect-ratio:16/10;overflow:hidden;background:#0d0d0d;border-radius:3px}
+.screen img,.screen svg{width:100%;height:100%;object-fit:cover;display:block}
+.base{height:12px;background:linear-gradient(#cfc9c4,#9e9893);border-radius:0 0 12px 12px;margin:0 -7%;position:relative}
+.base::after{content:"";position:absolute;left:50%;top:0;width:18%;height:5px;transform:translateX(-50%);background:#8a847f;border-radius:0 0 6px 6px}
+.tile h3{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(30px,3vw,44px);line-height:.98;margin:0 0 10px}
+.tile p{margin:0 0 14px;font-size:16px;max-width:42ch;opacity:.88}
+.tile-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:14px}
+.tile-foot span:first-child{opacity:.75}
+.tile-foot b{font-weight:500}
+/* more work */
+.play{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin-top:20px}
+.mini{display:flex;gap:16px;align-items:center;border:1px solid var(--line);background:var(--bg);padding:12px;text-decoration:none}
+.mini img{width:120px;height:80px;object-fit:cover;flex:none}
+.mini b{display:block;font-weight:500}.mini span{font-size:14px;color:var(--mute)}
+/* experience */
+.xp .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(32px,5vw,80px)}
+.row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;padding:24px 0;border-top:1px solid var(--line)}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row h4{margin:0 0 4px;font-size:19px;font-weight:600}
+.row .org{color:var(--acc);font-size:15px;margin-bottom:8px}
+.row p{margin:0;color:var(--mute);font-size:16px}
+/* skills */
+.skills{background:var(--bg2)}
+.sk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:48px}
+.sk div{background:var(--bg2);padding:28px 24px}
+.sk h3{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;font-size:34px;margin:0 0 4px}
+.sk h3 span{color:var(--acc)}
+.sk p{color:var(--mute);font-size:14px;margin:0 0 16px}
+.sk ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:16px}
+.sk li::before{content:"→ ";color:var(--acc)}
+/* quote */
+.quote .wrap{text-align:center;max-width:980px}
+.quote blockquote{margin:0;font-family:Anton,sans-serif;text-transform:uppercase;font-size:clamp(36px,5.4vw,72px);line-height:1}
+.quote blockquote::before{content:"“";display:block;color:var(--acc);font-size:1.6em;line-height:.6}
+.quote cite{display:block;margin-top:24px;font-style:normal;color:var(--mute)}
+/* contact */
+.contact{background:var(--t2);color:var(--ink);transition:background .4s}
+.contact h2{font-size:clamp(56px,10vw,150px)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;align-items:end}
+.links a{display:flex;justify-content:space-between;padding:16px 0;border-top:1px solid #ffffff40;text-decoration:none;font-size:18px;font-weight:500;transition:padding .2s}
+.links a:last-child{border-bottom:1px solid #ffffff40}
+.links a:hover{padding-left:8px}
+footer{padding:24px max(5vw,16px);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--mute);font-size:14px}
+/* palette preview switcher, removed in the final site */
+.pal{position:fixed;right:16px;bottom:16px;z-index:50;display:flex;gap:4px;padding:6px;background:#000c;border:1px solid #fff3;backdrop-filter:blur(8px);font:500 13px "Space Grotesk",sans-serif}
+.pal button{min-height:40px;padding:0 14px;border:0;background:none;color:#fff;cursor:pointer;display:flex;align-items:center;gap:8px;font:inherit}
+.pal button i{width:12px;height:12px;border-radius:50%}
+.pal button[aria-pressed=true]{background:#ffffff22}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+@media(max-width:900px){
+  .hero .wrap,.about .wrap,.xp .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}
+  .photo{max-width:440px}
+  .tiles{grid-template-columns:minmax(0,1fr)}
+  .tile{min-height:0}
+  .sk{grid-template-columns:repeat(2,minmax(0,1fr))}
+  nav ul{display:none}
+}
+@media(max-width:560px){
+  .sk{grid-template-columns:minmax(0,1fr)}
+  .row{grid-template-columns:minmax(0,1fr);gap:6px}
+  .facts strong{font-size:32px}
+  .mini img{width:90px;height:64px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="logo" href="#top">KETHELLA<span>.</span></a>
+  <ul><li><a href="#about">About</a></li><li><a href="#work">Work</a></li><li><a href="#experience">Experience</a></li><li><a href="#skills">Skills</a></li></ul>
+  <a class="btn" href="#contact">Get in touch</a>
+</div></nav>
+
+<header class="band hero" id="top"><div class="wrap">
+  <div>
+    <h1 class="block">Kethella<span class="o">Oliveira</span></h1>
+    <div class="tag">
+      <span><i class="dot"></i>Open to work</span>
+      <span>Germany · EU citizen</span>
+      <span>Remote and international</span>
+    </div>
+    <p class="lead">Software developer and HCI designer. I build technology that feels <span class="acc">human</span>, from XR to AI.</p>
+    <div class="cta"><a class="btn fill" href="#work">View selected work →</a><a class="btn" href="#contact">Download CV</a></div>
+  </div>
+  <div class="photo"><img src="kethella.jpg" alt="Portrait of Kethella Oliveira"><span class="mono">HCI × XR × AI</span></div>
+</div></header>
+
+<section class="band about" id="about"><div class="wrap">
+  <h2 class="block">About<br><span class="acc">me</span></h2>
+  <div>
+    <p class="big">I design and build interactive systems where engineering meets empathy: accessible VR, enterprise software and AI that understands visual data.</p>
+    <p>Born in Rio de Janeiro, I started my career in tourism and hospitality, which taught me to think from the user's side first. I moved to Germany, studied Computer Science and Media at Stuttgart Media University, and I'm now pursuing an M.Sc. in Cognitive Systems at Ulm University.</p>
+    <p>Since 2022 I've been part of ETAS (Bosch Group), developing features for the ETAS Analytics Toolbox and helping relaunch the corporate website for an international audience.</p>
+    <div class="facts">
+      <div><strong>4+</strong><span>years at ETAS, Bosch Group</span></div>
+      <div><strong>M.Sc.</strong><span>Cognitive Systems, Ulm University</span></div>
+      <div><strong>3</strong><span>languages: EN, DE, PT</span></div>
+      <div><strong>XR</strong><span>research with Mercedes-Benz at ARENA2036</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band work" id="work"><div class="wrap">
+  <div class="work-head">
+    <h2 class="block">Selected<br><span class="acc">work</span></h2>
+    <p>Four projects across XR research, enterprise software and AI. Each one opens a full case study.</p>
+  </div>
+  <div class="tiles">
+    <a class="tile" href="#work">
+      <div class="tile-top"><span>01</span><span>Mercedes-Benz · ARENA2036</span></div>
+      <div class="stage"><div class="laptop"><div class="lid"><div class="screen"><img src="xr.jpg" alt="Foot-gesture interface inside a virtual autonomous car interior"></div></div><div class="base"></div></div></div>
+      <h3>XR interaction in automotive design</h3>
+      <p>Foot gestures to move, rotate and scale 3D car models in XR, tested with users and presented to Mercedes-Benz.</p>
+      <div class="tile-foot"><span>Unity · C# · XR</span><b>Case study →</b></div>
+    </a>
+    <a class="tile" href="#work">
+      <div class="tile-top"><span>02</span><span>Bachelor thesis</span></div>
+      <div class="stage"><div class="laptop"><div class="lid"><div class="screen"><img src="navhead.jpg" alt="Unity scene of the NavHead VR room"></div></div><div class="base"></div></div></div>
+      <h3>NavHead VR</h3>
+      <p>Navigating VR with the head alone: a 6DoF accessibility study for users with physical disabilities.</p>
+      <div class="tile-foot"><span>Unity · C# · Meta Quest 3</span><b>Case study →</b></div>
+    </a>
+    <a class="tile" href="#work">
+      <div class="tile-top"><span>03</span><span>ETAS · Bosch Group</span></div>
+      <div class="stage"><div class="laptop"><div class="lid"><div class="screen"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="320" height="200" fill="#f4f2f0"/>
+        <rect width="320" height="22" fill="#ffffff"/><circle cx="14" cy="11" r="4" fill="#d6463a"/><rect x="26" y="8" width="40" height="6" rx="3" fill="#c9c4c0"/><rect x="230" y="8" width="76" height="6" rx="3" fill="#e2deda"/>
+        <rect x="0" y="22" width="62" height="178" fill="#ebe7e4"/>
+        <g fill="#c9c4c0"><rect x="10" y="36" width="40" height="5" rx="2"/><rect x="10" y="50" width="32" height="5" rx="2"/><rect x="10" y="64" width="36" height="5" rx="2"/><rect x="10" y="78" width="28" height="5" rx="2"/></g>
+        <rect x="74" y="34" width="110" height="52" rx="4" fill="#fff"/><rect x="194" y="34" width="114" height="52" rx="4" fill="#fff"/>
+        <rect x="84" y="44" width="40" height="5" rx="2" fill="#c9c4c0"/><rect x="84" y="58" width="56" height="14" rx="2" fill="#5c1a24"/>
+        <polyline points="204,74 226,62 248,68 270,50 298,46" fill="none" stroke="#d6463a" stroke-width="2"/>
+        <rect x="74" y="96" width="234" height="94" rx="4" fill="#fff"/>
+        <g fill="#a3263f"><rect x="92" y="150" width="18" height="30"/><rect x="122" y="130" width="18" height="50"/><rect x="152" y="140" width="18" height="40"/><rect x="182" y="112" width="18" height="68"/><rect x="212" y="122" width="18" height="58"/><rect x="242" y="104" width="18" height="76"/><rect x="272" y="118" width="18" height="62"/></g>
+      </svg></div></div><div class="base"></div></div></div>
+      <h3>Enterprise software and web</h3>
+      <p>Feature development for the ETAS Analytics Toolbox and a multi-month corporate website relaunch with international teams.</p>
+      <div class="tile-foot"><span>Java · Spring Boot · FirstSpirit</span><b>Case study →</b></div>
+    </a>
+    <a class="tile" href="#work">
+      <div class="tile-top"><span>04</span><span>M.Sc. project · Ulm University</span></div>
+      <div class="stage"><div class="laptop"><div class="lid"><div class="screen"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="320" height="200" fill="#f4f2f0"/>
+        <rect x="16" y="24" width="140" height="152" rx="4" fill="#fff"/>
+        <g stroke="#c9c4c0"><line x1="32" y1="156" x2="144" y2="156"/><line x1="32" y1="40" x2="32" y2="156"/></g>
+        <g fill="#a3263f"><rect x="42" y="116" width="16" height="40"/><rect x="66" y="86" width="16" height="70"/><rect x="90" y="100" width="16" height="56"/><rect x="114" y="62" width="16" height="94"/></g>
+        <path d="M166 100h22" stroke="#d6463a" stroke-width="2"/><path d="M182 93l8 7-8 7" fill="none" stroke="#d6463a" stroke-width="2"/>
+        <rect x="200" y="40" width="106" height="120" rx="4" fill="#fff"/>
+        <g font-family="JetBrains Mono,monospace" font-size="10" fill="#4a1520"><text x="210" y="62">label  value</text><text x="210" y="84">Q1     40</text><text x="210" y="104">Q2     70</text><text x="210" y="124">Q3     56</text><text x="210" y="144" fill="#d6463a">Q4     94</text></g>
+      </svg></div></div><div class="base"></div></div></div>
+      <h3>Reading charts with AI</h3>
+      <p>Fine-tuning vision-language models to look at a chart and return the data behind it.</p>
+      <div class="tile-foot"><span>Python · Vision-language models</span><b>Case study →</b></div>
+    </a>
+  </div>
+
+  <p class="mono" style="margin:56px 0 0">More work</p>
+  <div class="play">
+    <a class="mini" href="#work"><img src="escape.jpg" alt="Unity editor view of the Escape the Doctor VR game"><div><b>Escape the Doctor</b><span>VR escape room game, Unity</span></div></a>
+    <a class="mini" href="#work"><img src="autoride.jpg" alt="Auto Ride app wireframes"><div><b>Auto Ride</b><span>Autonomous car rental app, UX/UI in Figma</span></div></a>
+    <a class="mini" href="#work"><img src="anim.jpg" alt="Robot and cat in an autumn forest, 3D animation"><div><b>An Unexpected Find</b><span>15-second 3D animation in Blender</span></div></a>
+  </div>
+</div></section>
+
+<section class="band xp" id="experience"><div class="wrap">
+  <h2 class="block">Experi&shy;ence</h2>
+  <div>
+    <div class="row"><span class="mono">2022 – 2026</span><div><h4>Website and content management</h4><div class="org">ETAS GmbH · Bosch Group</div><p>Corporate website relaunch, CMS templates, SEO and UX revisions, translation coordination with international teams.</p></div></div>
+    <div class="row"><span class="mono">2023 – 2024</span><div><h4>Software developer, internship</h4><div class="org">ETAS GmbH · Bosch Group</div><p>Full-stack development for the ETAS Analytics Toolbox in Java, with new features for better usability.</p></div></div>
+    <div class="row"><span class="mono">2025 – now</span><div><h4>M.Sc. Cognitive Systems</h4><div class="org">Ulm University</div><p>Machine learning, computer vision and vision-language models.</p></div></div>
+    <div class="row"><span class="mono">2021 – 2025</span><div><h4>B.Sc. Computer Science and Media</h4><div class="org">Stuttgart Media University</div><p>Thesis on head-only VR navigation, with Mercedes-Benz at ARENA2036.</p></div></div>
+    <div class="row"><span class="mono">2014 – 2019</span><div><h4>Tourism B.A. and MBA in Service Management</h4><div class="org">Universidade Federal Fluminense, Brazil</div><p>Where my focus on people and service began.</p></div></div>
+  </div>
+</div></section>
+
+<section class="band skills" id="skills"><div class="wrap">
+  <h2 class="block">What I <span class="acc">do</span></h2>
+  <div class="sk">
+    <div><h3>Build<span>.</span></h3><p>Software engineering</p><ul><li>Java, Spring Boot</li><li>Python, C#</li><li>Git, Jenkins</li></ul></div>
+    <div><h3>Immerse<span>.</span></h3><p>XR and 3D</p><ul><li>Unity</li><li>Blender</li><li>Meta Quest 3</li></ul></div>
+    <div><h3>Design<span>.</span></h3><p>Human-centered</p><ul><li>Figma</li><li>User research</li><li>Accessibility</li></ul></div>
+    <div><h3>Think<span>.</span></h3><p>Cognitive systems</p><ul><li>Computer vision</li><li>Vision-language models</li></ul></div>
+  </div>
+</div></section>
+
+<section class="band quote"><div class="wrap">
+  <blockquote>A proactive thinker who actively challenges assumptions.</blockquote>
+  <cite>Reference letter, ETAS GmbH, 2026</cite>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+  <h2 class="block">Let's build<br>something.</h2>
+  <div class="links">
+    <a href="mailto:kethella.oliveira@gmail.com"><span>kethella.oliveira@gmail.com</span><span>↗</span></a>
+    <a href="https://www.linkedin.com/in/kethella/"><span>LinkedIn</span><span>↗</span></a>
+    <a href="https://github.com/Kethella"><span>GitHub</span><span>↗</span></a>
+    <a href="#top"><span>Download CV</span><span>↓</span></a>
+  </div>
+</div></section>
+
+<footer><span>© 2026 Kethella Oliveira</span><span>Designed and built by me</span></footer>
+
+<div class="pal" role="group" aria-label="Preview palette">
+  <button data-p="rouge" aria-pressed="true"><i style="background:#d6463a"></i>Rouge</button>
+  <button data-p="ember" aria-pressed="false"><i style="background:#e8642c"></i>Ember</button>
+</div>
+
+<script>
+{
+  const btns=document.querySelectorAll('.pal button');
+  btns.forEach(b=>b.addEventListener('click',()=>{
+    document.documentElement.dataset.pal=b.dataset.p;
+    btns.forEach(x=>x.setAttribute('aria-pressed',x===b));
+  }));
+}
+</script>
+</body>
+</html>
