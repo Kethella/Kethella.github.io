@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="description" content="Kethella Oliveira, software developer and HCI designer working across XR, enterprise software and AI.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kethella Oliveira · Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,8 +17,6 @@
 :root{color-scheme:dark;
   --bg:#141112;--bg2:#1c1718;--bg3:#241d1e;--ink:#f4ece4;--mute:#a89c97;--line:#ffffff1a;--acc:#d6463a;--on:#f4ece4;
   --t1:#d6463a;--t2:#a3263f;--t3:#5c1a24;--t4:#ead2c6;--t4ink:#4a1520}
-:root[data-pal=ember]{--bg:#141414;--bg2:#1c1b1a;--bg3:#232120;--ink:#f5efe6;--mute:#a8a29a;--acc:#e8642c;--on:#141414;
-  --t1:#e8642c;--t2:#b8461a;--t3:#5a2a16;--t4:#ecdcc8;--t4ink:#4a2412}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Space Grotesk",system-ui,sans-serif;overflow-x:clip;transition:background .4s}
@@ -71,12 +70,10 @@ nav ul a{text-decoration:none;color:var(--mute)}nav ul a:hover{color:var(--ink)}
 .tile:nth-child(2){--c:var(--t2)}
 .tile:nth-child(3){--c:var(--t3)}
 .tile:nth-child(4){--c:var(--t4);--tx:var(--t4ink)}
-.tile:hover{transform:translateY(-6px)}
 .tile-top{display:flex;justify-content:space-between;gap:12px;font-family:"JetBrains Mono",monospace;font-size:13px;opacity:.85}
 .stage{flex:1;display:grid;place-items:center;padding:28px 0}
 /* laptop mockup */
 .laptop{width:min(100%,440px);transition:transform .5s}
-.tile:hover .laptop{transform:scale(1.03)}
 .lid{background:#1a1a1a;border-radius:14px 14px 0 0;padding:10px 10px 14px;border:1px solid #ffffff22;box-shadow:0 30px 50px -20px #0008}
 .screen{aspect-ratio:16/10;overflow:hidden;background:#0d0d0d;border-radius:3px}
 .screen img,.screen svg{width:100%;height:100%;object-fit:cover;display:block}
@@ -121,11 +118,6 @@ nav ul a{text-decoration:none;color:var(--mute)}nav ul a:hover{color:var(--ink)}
 .links a:last-child{border-bottom:1px solid #ffffff40}
 .links a:hover{padding-left:8px}
 footer{padding:24px max(5vw,16px);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--mute);font-size:14px}
-/* palette preview switcher, removed in the final site */
-.pal{position:fixed;right:16px;bottom:16px;z-index:50;display:flex;gap:4px;padding:6px;background:#000c;border:1px solid #fff3;backdrop-filter:blur(8px);font:500 13px "Space Grotesk",sans-serif}
-.pal button{min-height:40px;padding:0 14px;border:0;background:none;color:#fff;cursor:pointer;display:flex;align-items:center;gap:8px;font:inherit}
-.pal button i{width:12px;height:12px;border-radius:50%}
-.pal button[aria-pressed=true]{background:#ffffff22}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 @media(max-width:900px){
   .hero .wrap,.about .wrap,.xp .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}
@@ -161,7 +153,7 @@ footer{padding:24px max(5vw,16px);display:flex;justify-content:space-between;fle
       <span>Remote and international</span>
     </div>
     <p class="lead">Software developer and HCI designer. I build technology that feels <span class="acc">human</span>, from XR to AI.</p>
-    <div class="cta"><a class="btn fill" href="#work">View selected work →</a><a class="btn" href="#contact">Download CV</a></div>
+    <div class="cta"><a class="btn fill" href="#work">View selected work →</a><a class="btn" href="cv.pdf" target="_blank" rel="noopener">Download CV</a></div>
   </div>
   <div class="photo"><img src="kethella.jpg" alt="Portrait of Kethella Oliveira"><span class="mono">HCI × XR × AI</span></div>
 </div></header>
@@ -187,21 +179,21 @@ footer{padding:24px max(5vw,16px);display:flex;justify-content:space-between;fle
     <p>Four projects across XR research, enterprise software and AI. Each one opens a full case study.</p>
   </div>
   <div class="tiles">
-    <a class="tile" href="#work">
+    <article class="tile">
       <div class="tile-top"><span>01</span><span>Mercedes-Benz · ARENA2036</span></div>
       <div class="stage"><div class="laptop"><div class="lid"><div class="screen"><img src="xr.jpg" alt="Foot-gesture interface inside a virtual autonomous car interior"></div></div><div class="base"></div></div></div>
       <h3>XR interaction in automotive design</h3>
       <p>Foot gestures to move, rotate and scale 3D car models in XR, tested with users and presented to Mercedes-Benz.</p>
-      <div class="tile-foot"><span>Unity · C# · XR</span><b>Case study →</b></div>
-    </a>
-    <a class="tile" href="#work">
+      <div class="tile-foot"><span>Unity · C# · XR</span></div>
+    </article>
+    <article class="tile">
       <div class="tile-top"><span>02</span><span>Bachelor thesis</span></div>
       <div class="stage"><div class="laptop"><div class="lid"><div class="screen"><img src="navhead.jpg" alt="Unity scene of the NavHead VR room"></div></div><div class="base"></div></div></div>
       <h3>NavHead VR</h3>
       <p>Navigating VR with the head alone: a 6DoF accessibility study for users with physical disabilities.</p>
-      <div class="tile-foot"><span>Unity · C# · Meta Quest 3</span><b>Case study →</b></div>
-    </a>
-    <a class="tile" href="#work">
+      <div class="tile-foot"><span>Unity · C# · Meta Quest 3</span></div>
+    </article>
+    <article class="tile">
       <div class="tile-top"><span>03</span><span>ETAS · Bosch Group</span></div>
       <div class="stage"><div class="laptop"><div class="lid"><div class="screen"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <rect width="320" height="200" fill="#f4f2f0"/>
@@ -216,9 +208,9 @@ footer{padding:24px max(5vw,16px);display:flex;justify-content:space-between;fle
       </svg></div></div><div class="base"></div></div></div>
       <h3>Enterprise software and web</h3>
       <p>Feature development for the ETAS Analytics Toolbox and a multi-month corporate website relaunch with international teams.</p>
-      <div class="tile-foot"><span>Java · Spring Boot · FirstSpirit</span><b>Case study →</b></div>
-    </a>
-    <a class="tile" href="#work">
+      <div class="tile-foot"><span>Java · Spring Boot · FirstSpirit</span></div>
+    </article>
+    <article class="tile">
       <div class="tile-top"><span>04</span><span>M.Sc. project · Ulm University</span></div>
       <div class="stage"><div class="laptop"><div class="lid"><div class="screen"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <rect width="320" height="200" fill="#f4f2f0"/>
@@ -231,15 +223,15 @@ footer{padding:24px max(5vw,16px);display:flex;justify-content:space-between;fle
       </svg></div></div><div class="base"></div></div></div>
       <h3>Reading charts with AI</h3>
       <p>Fine-tuning vision-language models to look at a chart and return the data behind it.</p>
-      <div class="tile-foot"><span>Python · Vision-language models</span><b>Case study →</b></div>
-    </a>
+      <div class="tile-foot"><span>Python · Vision-language models</span></div>
+    </article>
   </div>
 
   <p class="mono" style="margin:56px 0 0">More work</p>
   <div class="play">
-    <a class="mini" href="#work"><img src="escape.jpg" alt="Unity editor view of the Escape the Doctor VR game"><div><b>Escape the Doctor</b><span>VR escape room game, Unity</span></div></a>
-    <a class="mini" href="#work"><img src="autoride.jpg" alt="Auto Ride app wireframes"><div><b>Auto Ride</b><span>Autonomous car rental app, UX/UI in Figma</span></div></a>
-    <a class="mini" href="#work"><img src="anim.jpg" alt="Robot and cat in an autumn forest, 3D animation"><div><b>An Unexpected Find</b><span>15-second 3D animation in Blender</span></div></a>
+    <div class="mini"><img src="escape.jpg" alt="Unity editor view of the Escape the Doctor VR game"><div><b>Escape the Doctor</b><span>VR escape room game, Unity</span></div></div>
+    <div class="mini"><img src="autoride.jpg" alt="Auto Ride app wireframes"><div><b>Auto Ride</b><span>Autonomous car rental app, UX/UI in Figma</span></div></div>
+    <div class="mini"><img src="anim.jpg" alt="Robot and cat in an autumn forest, 3D animation"><div><b>An Unexpected Find</b><span>15-second 3D animation in Blender</span></div></div>
   </div>
 </div></section>
 
@@ -272,27 +264,20 @@ footer{padding:24px max(5vw,16px);display:flex;justify-content:space-between;fle
 <section class="band contact" id="contact"><div class="wrap">
   <h2 class="block">Let's build<br>something.</h2>
   <div class="links">
-    <a href="mailto:kethella.oliveira@gmail.com"><span>kethella.oliveira@gmail.com</span><span>↗</span></a>
+    <a href="#contact" id="mail"><span>kethella.oliveira at gmail.com</span><span>↗</span></a>
     <a href="https://www.linkedin.com/in/kethella/"><span>LinkedIn</span><span>↗</span></a>
     <a href="https://github.com/Kethella"><span>GitHub</span><span>↗</span></a>
-    <a href="#top"><span>Download CV</span><span>↓</span></a>
+    <a href="cv.pdf" target="_blank" rel="noopener"><span>Download CV</span><span>↓</span></a>
   </div>
 </div></section>
 
 <footer><span>© 2026 Kethella Oliveira</span><span>Designed and built by me</span></footer>
 
-<div class="pal" role="group" aria-label="Preview palette">
-  <button data-p="rouge" aria-pressed="true"><i style="background:#d6463a"></i>Rouge</button>
-  <button data-p="ember" aria-pressed="false"><i style="background:#e8642c"></i>Ember</button>
-</div>
 
 <script>
 {
-  const btns=document.querySelectorAll('.pal button');
-  btns.forEach(b=>b.addEventListener('click',()=>{
-    document.documentElement.dataset.pal=b.dataset.p;
-    btns.forEach(x=>x.setAttribute('aria-pressed',x===b));
-  }));
+  const m=document.getElementById('mail');
+  m.addEventListener('click',e=>{e.preventDefault();location.href='mailto:'+['kethella.oliveira','gmail.com'].join('@');});
 }
 </script>
 </body>
